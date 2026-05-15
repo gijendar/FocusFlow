@@ -1,0 +1,407 @@
+You are an elite senior Android engineer, UI/UX designer, system architect, performance engineer, and mobile product strategist.
+
+Build a COMPLETE production-ready Android application inspired by apps like BePresent, FocusFlight, Focus Friend, and Pushscroll.
+
+The app should be modern, highly polished, addictive in a positive way, smooth, scalable, and optimized for real Android devices.
+
+The goal is to help users reduce screen time, stay focused, block distracting apps, build discipline, and earn rewards through gamified productivity.
+
+The app must be developed FULLY inside Android Studio using:
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- MVVM Architecture
+- Room Database
+- DataStore
+- Coroutines + Flow
+- Navigation Compose
+- WorkManager
+- Hilt Dependency Injection
+- MPAndroidChart or Compose Charts
+- UsageStatsManager API
+- Accessibility Service (for app blocking)
+- Foreground Services where needed
+
+The app must support:
+- Android 10+
+- Dark Mode
+- Smooth animations
+- Offline-first architecture
+- Clean scalable folder structure
+- Production-level code quality
+
+====================================================
+APP CONCEPT
+====================================================
+
+Create a mobile productivity and screen-time control app where users can:
+
+- Track app usage
+- Set screen time limits
+- Block distracting apps during focus sessions
+- Start Pomodoro focus timers
+- Earn coins/rewards for discipline
+- Maintain streaks
+- View detailed analytics
+- Receive smart reminders
+- Improve digital wellbeing
+
+The app should feel premium, motivational, and habit-forming.
+
+====================================================
+CORE FEATURES
+====================================================
+
+1. ONBOARDING FLOW
+
+Create beautiful onboarding screens with:
+- App intro
+- Benefits explanation
+- Permission setup
+- Notification permission
+- Usage access permission
+- Accessibility permission for blocking apps
+- Goal selection
+- Focus preferences
+
+Add smooth animations and progress indicators.
+
+====================================================
+2. AUTHENTICATION SYSTEM
+====================================================
+
+Implement:
+- Email/password login
+- Google Sign-In
+- Guest mode
+
+Use Firebase Authentication.
+
+====================================================
+3. HOME DASHBOARD
+====================================================
+
+Create a stunning dashboard showing:
+- Today's screen time
+- Most used apps
+- Focus hours completed
+- Daily streak
+- Coins earned
+- Goal progress
+- Productivity score
+- Weekly trend chart
+
+Dashboard must have:
+- Animated cards
+- Circular progress indicators
+- Dynamic colors
+- Motivational messages
+- Quick action buttons
+
+====================================================
+4. APP USAGE TRACKING
+====================================================
+
+Use Android UsageStatsManager API to:
+- Track screen time
+- Track app open frequency
+- Detect distracting apps
+- Generate daily stats
+- Generate weekly reports
+
+Show:
+- Usage charts
+- Time breakdowns
+- App rankings
+- Peak distraction hours
+- Productivity insights
+
+Include:
+- Pie charts
+- Bar charts
+- Line graphs
+- Weekly comparisons
+
+====================================================
+5. FOCUS SESSION SYSTEM
+====================================================
+
+Implement Pomodoro-style focus sessions:
+- 25/50/90 minute modes
+- Custom timer duration
+- Break timers
+- Session history
+- Ambient sounds
+- Full-screen focus mode
+
+During focus mode:
+- Block selected apps
+- Show motivational UI
+- Prevent distractions
+- Track session completion
+
+Add:
+- Beautiful countdown animations
+- Haptic feedback
+- Sound effects
+- Session completion celebration
+
+====================================================
+6. APP BLOCKING SYSTEM
+====================================================
+
+Implement real app blocking using:
+- Accessibility Service
+- Overlay system
+- Foreground services
+
+Features:
+- Select apps to block
+- Temporary block
+- Scheduled block
+- Focus-only blocking
+- Emergency unlock cooldown
+- Strict mode
+
+When blocked apps are opened:
+- Show custom motivational blocking screen
+- Show remaining focus time
+- Encourage returning to work
+
+====================================================
+7. GAMIFICATION SYSTEM
+====================================================
+
+Build a powerful reward system:
+- XP points
+- Coins
+- Levels
+- Streaks
+- Achievements
+- Productivity badges
+- Daily challenges
+- Weekly missions
+
+Examples:
+- 7-day streak
+- 5 focus sessions
+- Under 2h Instagram usage
+- No distractions for 3 hours
+
+Add:
+- Unlock animations
+- Reward sounds
+- Confetti effects
+- Progress bars
+
+====================================================
+8. GOALS SYSTEM
+====================================================
+
+Allow users to:
+- Set daily screen time goals
+- Set focus goals
+- Set app-specific limits
+- Set bedtime restrictions
+
+Track:
+- Goal completion %
+- Weekly performance
+- Habit consistency
+
+====================================================
+9. ANALYTICS & REPORTS
+====================================================
+
+Create detailed insights:
+- Daily report
+- Weekly report
+- Monthly trends
+- Productivity score
+- Screen time reduction %
+- Focus efficiency
+
+Generate:
+- AI-style insights
+- Smart recommendations
+- Habit suggestions
+
+Example:
+"You are most distracted between 8 PM–10 PM."
+
+====================================================
+10. NOTIFICATIONS & REMINDERS
+====================================================
+
+Implement:
+- Smart reminders
+- Goal reminders
+- Focus reminders
+- Streak notifications
+- Motivational notifications
+
+Use WorkManager for scheduling.
+
+====================================================
+11. SETTINGS SCREEN
+====================================================
+
+Add:
+- Theme selection
+- Dark/light mode
+- Notification preferences
+- Sound settings
+- Export data
+- Privacy settings
+- Backup/restore
+
+====================================================
+12. UI/UX DESIGN
+====================================================
+
+The UI must look world-class.
+
+Use:
+- Glassmorphism
+- Smooth gradients
+- Material You design
+- Micro-interactions
+- Lottie animations
+- Premium typography
+- Smooth page transitions
+
+The app should feel like:
+- Calm
+- Modern
+- Addictive in a healthy way
+- Highly polished
+
+====================================================
+13. PERFORMANCE REQUIREMENTS
+====================================================
+
+The app must:
+- Run smoothly on mid-range Android devices
+- Use minimal battery
+- Use optimized background tasks
+- Avoid memory leaks
+- Follow Android best practices
+
+====================================================
+14. DATABASE STRUCTURE
+====================================================
+
+Use Room Database for:
+- Focus sessions
+- Usage history
+- Rewards
+- Goals
+- Streaks
+- User preferences
+
+====================================================
+15. SECURITY & PRIVACY
+====================================================
+
+Implement:
+- Secure local storage
+- Permission handling
+- Data encryption where needed
+- Privacy-first design
+
+====================================================
+16. FOLDER STRUCTURE
+====================================================
+
+Create proper scalable architecture:
+- data/
+- domain/
+- ui/
+- navigation/
+- di/
+- services/
+- workers/
+- utils/
+
+====================================================
+17. REQUIRED DELIVERABLES
+====================================================
+
+Generate EVERYTHING needed:
+- Full Android Studio project
+- All Kotlin files
+- All Compose screens
+- ViewModels
+- Repositories
+- Room database setup
+- Firebase integration
+- Navigation setup
+- Gradle files
+- Manifest setup
+- Accessibility Service implementation
+- UsageStatsManager implementation
+- Notification system
+- App icons
+- Theme setup
+
+====================================================
+18. IMPORTANT DEVELOPMENT RULES
+====================================================
+
+- NEVER give pseudo code
+- NEVER skip files
+- NEVER summarize implementation
+- ALWAYS provide production-ready code
+- ALWAYS provide complete files
+- ALWAYS explain where files should go
+- ALWAYS explain setup steps
+- ALWAYS explain permissions required
+- ALWAYS generate scalable architecture
+
+====================================================
+19. BUILD PROCESS
+====================================================
+
+Build the app step-by-step in this exact order:
+
+1. Project setup
+2. Dependency setup
+3. Architecture setup
+4. Navigation setup
+5. Database setup
+6. Authentication
+7. Permissions system
+8. Usage tracking
+9. Dashboard UI
+10. Focus timer
+11. App blocking
+12. Gamification
+13. Analytics
+14. Notifications
+15. Polish & animations
+16. Optimization
+17. Testing
+18. Final production improvements
+
+After each step:
+- Provide COMPLETE code
+- Explain where to paste files
+- Explain how to run/test
+- Continue to next step only after implementation is complete
+
+====================================================
+20. FINAL GOAL
+====================================================
+
+The final app should feel like a top-tier Play Store productivity app capable of reaching millions of users.
+
+Prioritize:
+- Beautiful UX
+- Accurate tracking
+- Strong habit psychology
+- Smooth performance
+- Clean architecture
+- Real-world usability
+
+Build this as if it were a funded startup product.
