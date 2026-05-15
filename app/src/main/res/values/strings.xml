@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusFlow</string>
+    <string name="accessibility_service_label">FocusFlow App Blocker</string>
+    <string name="accessibility_service_description">Detects when a blocked app is opened during a focus session and shows the blocking screen. No personal data is collected.</string>
+</resources>

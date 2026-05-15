@@ -1,0 +1,181 @@
+package com.focusflow.app.data.local.dao
+
+import androidx.room.*
+import com.focusflow.app.data.local.entity.*
+import kotlinx.coroutines.flow.Flow
+
+// ─────────────────────────────────────────────
+// UserProfileDao
+// ─────────────────────────────────────────────
+@Dao
+interface UserProfileDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(profile: UserProfileEntity)
+
+    @Query("SELECT * FROM user_profile WHERE id = 1 LIMIT 1")
+    fun observe(): Flow<UserProfileEntity?>
+
+    @Query("SELECT * FROM user_profile WHERE id = 1 LIMIT 1")
+    suspend fun get(): UserProfileEntity?
+
+    @Query("UPDATE user_profile SET coins = coins + :amount WHERE id = 1")
+    suspend fun addCoins(amount: Int)
+
+    @Query("UPDATE user_profile SET totalXp = totalXp + :amount, level = (totalXp + :amount) / 500 + 1 WHERE id = 1")
+    suspend fun addXp(amount: Int)
+
+    @Query("UPDATE user_profile SET currentStreak = :current, longestStreak = MAX(longestStreak, :longest), lastStreakDate = :date WHERE id = 1")
+    suspend fun updateStreak(current: Int, longest: Int, date: String)
+
+    @Query("UPDATE user_profile SET totalFocusMinutes = totalFocusMinutes + :minutes, totalSessionsCompleted = totalSessionsCompleted + 1 WHERE id = 1")
+    suspend fun recordSession(minutes: Long)
+
+    @Query("UPDATE user_profile SET displayName = :name WHERE id = 1")
+    suspend fun updateName(name: String)
+
+    @Query("UPDATE user_profile SET avatarIndex = :index WHERE id = 1")
+    suspend fun updateAvatar(index: Int)
+
+    @Query("UPDATE user_profile SET productivityScore = :score WHERE id = 1")
+    suspend fun updateScore(score: Int)
+
+    @Query("UPDATE user_profile SET totalDistractionsBlocked = totalDistractionsBlocked + 1 WHERE id = 1")
+    suspend fun bumpDistractionsBlocked()
+}
+
+// ─────────────────────────────────────────────
+// FocusSessionDao
+// ─────────────────────────────────────────────
+@Dao
+interface FocusSessionDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(s: FocusSessionEntity): Long
+
+    @Update
+    suspend fun update(s: FocusSessionEntity)
+
+    @Query("SELECT * FROM focus_sessions WHERE id = :id")
+    suspend fun getById(id: Long): FocusSessionEntity?
+
+    @Query("SELECT * FROM focus_sessions WHERE status = 'ACTIVE' LIMIT 1")
+    fun observeActive(): Flow<FocusSessionEntity?>
+
+    @Query("SELECT * FROM focus_sessions WHERE status = 'ACTIVE' LIMIT 1")
+    suspend fun getActive(): FocusSessionEntity?
+
+    @Query("SELECT * FROM focus_sessions WHERE date = :date ORDER BY startTime DESC")
+    fun forDate(date: String): Flow<List<FocusSessionEntity>>
+
+    @Query("SELECT * FROM focus_sessions WHERE date >= :start AND date <= :end ORDER BY startTime DESC")
+    fun forRange(start: String, end: String): Flow<List<FocusSessionEntity>>
+
+    @Query("SELECT * FROM focus_sessions ORDER BY startTime DESC LIMIT :n")
+    fun recent(n: Int = 20): Flow<List<FocusSessionEntity>>
+
+    @Query("SELECT SUM(actualDurationMs) FROM focus_sessions WHERE date = :date AND status = 'COMPLETED'")
+    fun totalFocusMs(date: String): Flow<Long?>
+
+    @Query("SELECT COUNT(*) FROM focus_sessions WHERE date = :date AND status = 'COMPLETED'")
+    fun completedCount(date: String): Flow<Int>
+
+    @Query("SELECT SUM(coinsEarned) FROM focus_sessions WHERE date = :date")
+    fun totalCoins(date: String): Flow<Int?>
+
+    @Query("SELECT SUM(actualDurationMs) FROM focus_sessions WHERE weekNumber = :week AND status = 'COMPLETED'")
+    fun totalFocusMsWeek(week: Int): Flow<Long?>
+}
+
+// ─────────────────────────────────────────────
+// UsageStatsDao
+// ─────────────────────────────────────────────
+@Dao
+interface UsageStatsDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(u: AppUsageEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(list: List<AppUsageEntity>)
+
+    @Query("SELECT * FROM app_usage WHERE date = :date ORDER BY totalTimeMs DESC")
+    fun forDate(date: String): Flow<List<AppUsageEntity>>
+
+    @Query("SELECT * FROM app_usage WHERE date = :date ORDER BY totalTimeMs DESC LIMIT :n")
+    fun topApps(date: String, n: Int = 5): Flow<List<AppUsageEntity>>
+
+    @Query("SELECT SUM(totalTimeMs) FROM app_usage WHERE date = :date")
+    fun totalScreenMs(date: String): Flow<Long?>
+
+    @Query("SELECT date, SUM(totalTimeMs) as totalTimeMs FROM app_usage WHERE date >= :start AND date <= :end GROUP BY date ORDER BY date ASC")
+    fun dailyTotals(start: String, end: String): Flow<List<DailyTotal>>
+
+    @Query("SELECT * FROM app_usage WHERE isDistraction = 1 AND date = :date ORDER BY totalTimeMs DESC")
+    fun distractingApps(date: String): Flow<List<AppUsageEntity>>
+
+    @Query("DELETE FROM app_usage WHERE date < :cutoff")
+    suspend fun deleteOld(cutoff: String)
+}
+
+data class DailyTotal(val date: String, val totalTimeMs: Long)
+
+// ─────────────────────────────────────────────
+// GoalDao
+// ─────────────────────────────────────────────
+@Dao
+interface GoalDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(g: GoalEntity): Long
+
+    @Update
+    suspend fun update(g: GoalEntity)
+
+    @Delete
+    suspend fun delete(g: GoalEntity)
+
+    @Query("SELECT * FROM goals WHERE isActive = 1 ORDER BY createdAt DESC")
+    fun active(): Flow<List<GoalEntity>>
+
+    @Query("SELECT * FROM goals WHERE id = :id")
+    suspend fun getById(id: Long): GoalEntity?
+
+    @Query("UPDATE goals SET currentValue = :v WHERE id = :id")
+    suspend fun updateProgress(id: Long, v: Long)
+
+    @Query("UPDATE goals SET isCompleted = 1 WHERE id = :id")
+    suspend fun markDone(id: Long)
+}
+
+// ─────────────────────────────────────────────
+// RewardDao
+// ─────────────────────────────────────────────
+@Dao
+interface RewardDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(r: RewardEntity): Long
+
+    @Query("SELECT * FROM rewards ORDER BY unlockedAt DESC")
+    fun all(): Flow<List<RewardEntity>>
+
+    @Query("SELECT COUNT(*) FROM rewards")
+    fun count(): Flow<Int>
+}
+
+// ─────────────────────────────────────────────
+// BlockedAppDao
+// ─────────────────────────────────────────────
+@Dao
+interface BlockedAppDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(a: BlockedAppEntity)
+
+    @Delete
+    suspend fun delete(a: BlockedAppEntity)
+
+    @Query("SELECT * FROM blocked_apps WHERE isActive = 1")
+    fun all(): Flow<List<BlockedAppEntity>>
+
+    @Query("SELECT * FROM blocked_apps WHERE isActive = 1")
+    suspend fun allOnce(): List<BlockedAppEntity>
+
+    @Query("SELECT packageName FROM blocked_apps WHERE isActive = 1")
+    suspend fun activePackages(): List<String>
+}
